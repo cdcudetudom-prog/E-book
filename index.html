@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ชั้นหนังสือ PDF</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#EFF2F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ชั้นหนังสือ">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>@font-face{font-family:Anuphan;font-weight:100 700;font-display:swap;src:url(vendor/anuphan-thai-wght-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}@font-face{font-family:Anuphan;font-weight:100 700;font-display:swap;src:url(vendor/anuphan-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}</style>
+<style>
+:root{--ink:#12332E;--sub:#37554D;--desk:#EFF2F1;--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");--line:#C6D2CE;--sun:#FFD84A;--tray:0px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);color-scheme:light;font:16px/1.55 Anuphan,"Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1{font-size:22px;line-height:1.4}h2{font-size:clamp(23px,3.4vw,32px);line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 14px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--sun);border-color:var(--sun);font-size:17px;min-height:48px;padding:0 24px}
+button.dark,[aria-pressed=true].chip{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.view{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.bar{background:var(--desk);padding:8px clamp(10px,3vw,36px);display:flex;align-items:center;gap:10px;flex:none}
+.bar .t{flex:1}.bar .t *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar small{display:block;font-size:14px;color:var(--sub)}
+.back{background:#EDF2F0;border-color:#EDF2F0;padding:0 14px 0 8px;flex:none}
+.body{flex:1;overflow:auto;padding:26px clamp(16px,3vw,36px) 110px}
+.chip{border-radius:22px;border-color:#8FA8A1;background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="fwd" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol><symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM8.500 9h7M8.500 13h4"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></symbol><symbol id="redo" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 0 0 0 10h5"/></symbol>
+<symbol id="talk" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<section class="view" id="v-library">
+<style>
+#hero{display:flex;flex-wrap:wrap;gap:24px 36px;align-items:center;margin-bottom:30px}
+.book{position:relative;flex:none;border:0;padding:0;border-radius:3px 7px 7px 3px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;background-size:100% 100%;color:#fff}
+.book::before{content:"";position:absolute;inset:0;background:var(--tex);opacity:.3;mix-blend-mode:multiply}
+.book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.2) 2.5%,rgba(0,0,0,.04) 5%,rgba(0,0,0,.26) 7.5%,rgba(255,255,255,.16) 9%,transparent 15%,transparent 94%,rgba(0,0,0,.12))}
+.book b{padding:12% 8% 0 15%;font-size:17px;line-height:1.45;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.book i{display:block;height:10px;margin:0 10% 12% 15%;background:currentColor;width:34%;opacity:.85;border-radius:5px}
+.big{width:158px;height:218px;box-shadow:3px 2px 0 -1px #fff,5px 3px 0 -1px #AEBBB7,7px 4px 0 -1px #fff,8px 5px 0 -1px #AEBBB7,0 26px 30px -14px rgba(18,51,46,.55)}
+.prog{height:4px;max-width:420px;border-radius:4px;background:#D3DCD9;margin:12px 0 16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,44vw),1fr));margin-top:22px;row-gap:28px}
+.slot .up{height:206px;display:flex;align-items:flex-end;padding:0 10px}
+.slot .book{width:140px;height:196px;box-shadow:3px 2px 0 -1px #fff,4px 3px 0 -1px #AEBBB7,0 18px 20px -12px rgba(18,51,46,.5);transition:transform .2s}.slot .book:hover{transform:translateY(-5px)}
+.slot .meta{padding:10px 12px 0;font-size:15px;line-height:1.45}.slot .meta p{color:var(--sub)}
+.slot button.ed{border:0;background:none;padding:0;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;color:var(--sub)}
+#q{border:1px solid #8FA8A1;border-radius:10px;min-height:44px;padding:0 14px;background:#fff;width:min(260px,100%);font-size:16px}
+.bar button[aria-label="สำรองข้อมูล"]{width:44px;padding:0}
+#empty{display:grid;gap:16px;justify-items:start;max-width:620px;margin:0 auto;padding-top:3vh}
+#emp{display:flex;align-items:flex-end;gap:10px;width:100%;height:min(290px,36vh);border-bottom:14px solid #fff;padding:0 6%;margin-bottom:10px;box-shadow:0 8px 8px -5px rgba(18,51,46,.35)}#emp i{flex:1;border-radius:3px 6px 0 0;box-shadow:inset 12px 0 0 rgba(0,0,0,.16)}
+@media(max-width:600px){#hero{flex-wrap:nowrap;gap:18px}.big{width:108px;height:150px}.big b{font-size:15px}}
+</style>
+<header class="bar"><button class="back" data-back><svg class="i"><use href="#back"/></svg>ย้อนกลับ</button><div class="t"><h1>ชั้นหนังสือ</h1><small id="sync" role="status"></small></div><button id="inst" hidden>ติดตั้งแอป</button><button id="bakb" hidden aria-label="สำรองข้อมูล"><svg class="i"><use href="#more"/></svg></button><button class="dark" data-add>เพิ่ม PDF</button></header>
+<div class="pop" id="bakp" hidden><h2>ข้อมูลในเครื่องนี้</h2><p>สำรองหนังสือและโน้ตทั้งหมดเป็นไฟล์เดียว แล้วนำไปกู้คืนบนอีกเครื่องได้</p><button id="bak" class="dark">สำรองทั้งหมด</button><button id="res">กู้คืนจากไฟล์</button><input type="file" id="resf" hidden aria-label="ไฟล์สำรอง"></div>
+<div class="body">
+<div id="empty" hidden><div id="emp" aria-hidden="true"><i style="height:82%;background:#0F7F8C"></i><i style="height:96%;background:#F29B38"></i><i style="height:74%;background:#24467A"></i><i style="height:88%;background:#C9405A;transform:rotate(5deg) translateX(10px);transform-origin:0 100%"></i></div><h2>เปลี่ยน PDF เป็นหนังสือเล่มแรกของคุณ</h2><p>เลือกไฟล์ PDF แล้วเปิดอ่านแบบพลิกหน้า พร้อมเขียน ไฮไลต์ และแปะโน้ตได้ทันที</p><div class="row"><button class="main" data-add>เพิ่ม PDF</button><button id="sample">ลองเล่มตัวอย่าง</button></div></div>
+<div id="hero"></div>
+<div class="row" id="filters"><span class="row" id="cats"></span><input id="q" type="search" placeholder="ค้นหาชื่อหนังสือ" aria-label="ค้นหาชื่อหนังสือ"></div>
+<div id="shelf"></div>
+</div>
+</section>
+
+<section class="view" id="v-add" hidden>
+<style>
+#addg{display:flex;flex-wrap:wrap;gap:36px 56px;max-width:1040px;margin:0 auto}
+#prev{flex:1 1 260px;display:grid;place-items:center;align-content:center}
+#prev .book{width:min(270px,60vw);height:calc(min(270px,60vw)*1.39);box-shadow:4px 4px 0 #fff,5px 5px 0 #8FA8A1,9px 9px 0 #fff,10px 10px 0 #8FA8A1,0 34px 34px -14px rgba(18,51,46,.55)}#prev b{font-size:27px}
+#form{flex:1 1 400px;display:grid;gap:20px}
+#form label,#form .l{font-weight:600;display:block;margin-bottom:6px}
+#title,#cat{width:100%;min-height:50px;border:1px solid #6B827C;border-radius:10px;background:#fff;padding:0 14px;font-size:17px}
+#drop{border:2px dashed #6B827C;border-radius:14px;background:#fff;padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#drop.on{border-color:#2F6BFF;background:#EEF3FF}
+#cols button{width:48px;min-height:60px;padding:0;border-radius:4px 7px 7px 4px}#cols [aria-pressed=true]{box-shadow:0 0 0 3px var(--desk),0 0 0 6px var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 110px;border-color:#6B827C}
+#addmsg{color:#A3202B;font-weight:600}#addmsg:empty{display:none}
+</style>
+<header class="bar"><button class="back" data-back><svg class="i"><use href="#back"/></svg>ย้อนกลับ</button><div class="t"><h1 id="addh">แปลง PDF เป็นหนังสือ</h1></div></header>
+<div class="body"><div id="addg"><div id="prev"></div>
+<div id="form">
+<div id="drop"><span id="fname">ลากไฟล์ PDF มาวาง หรือกดเลือกไฟล์</span><button id="pick" class="dark">เลือกไฟล์</button><input id="file" type="file" accept="application/pdf,.pdf" hidden aria-label="ไฟล์ PDF"></div>
+<p id="addmsg" role="alert"></p>
+<div><label for="title">ชื่อหนังสือ</label><input id="title" maxlength="80"></div>
+<div><label for="cat">หมวด</label><select id="cat"><option>งาน</option><option>เรียนรู้</option><option>อ่านเล่น</option></select></div>
+<div><span class="l">ปก</span><div class="seg" id="covs"></div></div>
+<div id="colw"><span class="l">สีปก</span><div class="row" id="cols"></div></div>
+<div><span class="l">การแสดงหน้า</span><div class="seg" id="lays"></div></div>
+<button class="main" id="make" disabled>สร้างหนังสือ</button>
+<button id="del" hidden>ลบหนังสือเล่มนี้</button>
+</div></div></div>
+</section>
+
+<section class="view" id="v-read" data-tone="day" hidden>
+<style>
+#v-read{--room:#E4E8E7;--panel:rgba(255,255,255,.94);--pi:#12332E;background:radial-gradient(ellipse at 50% 38%,#F4F6F5,var(--room));color:var(--pi)}
+#v-read[data-tone=sepia]{--room:#D9CDB2;background:radial-gradient(ellipse at 50% 38%,#EDE3CB,var(--room))}
+#v-read[data-tone=night]{--room:#0C0F0F;--panel:rgba(35,42,42,.96);--pi:#E3EAE8;background:radial-gradient(ellipse at 50% 38%,#1B2020,var(--room))}
+.ch{transition:opacity .28s,transform .28s,visibility .28s}
+.calm .ch{opacity:0;visibility:hidden;pointer-events:none}.calm .top{transform:translateY(-14px)}
+#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#zoom{position:absolute;inset:0;transform-origin:0 0}
+#bk{position:absolute;perspective:2900px;perspective-origin:50% 42%}
+.brd{position:absolute;top:-7px;bottom:-8px;border-radius:7px;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.3)),var(--cov);box-shadow:0 30px 44px -18px rgba(10,28,25,.6),0 6px 12px -4px rgba(10,28,25,.35)}
+.stk{position:absolute;top:1px;bottom:0;background:repeating-linear-gradient(90deg,#FAF8F3 0 1px,#C9C5BA 1px 2px);border-radius:0 3px 3px 0;box-shadow:0 2px 2px rgba(0,0,0,.25)}.stk.L{border-radius:3px 0 0 3px}
+.night .stk{filter:brightness(.3)}
+.sl{position:absolute;top:0;bottom:0;z-index:1;overflow:hidden;background:#fff;border-radius:0 5px 5px 0}.sl.L{border-radius:5px 0 0 5px}
+.sl::after,.fc::after{content:"";position:absolute;inset:0;background:var(--tex);opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.pg{position:absolute;inset:0;background:#fff}.pg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pg.end{background:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.7)),var(--cov)}
+.sh{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgba(30,26,18,.42),rgba(30,26,18,.2) 2.2%,rgba(30,26,18,.09) 6%,rgba(30,26,18,.03) 11%,rgba(255,255,255,.05) 17%,transparent 30%,transparent 93%,rgba(30,26,18,.05))}.sh.lft{transform:scaleX(-1)}
+.cs{position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(12,20,18,.42),rgba(12,20,18,.13) 45%,transparent)}.cs.L{transform:scaleX(-1)}
+#leaf{position:absolute;top:0;height:100%;z-index:3;transform-style:preserve-3d;transform:translateZ(1px);pointer-events:none}
+.st{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.fc{position:absolute;inset:0 -1px 0 0;overflow:hidden;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden}.fc.b{transform:rotateY(180deg)}
+.fc u{position:absolute;inset:0;z-index:3;background:#1a140a;opacity:0}
+.fc.cv{border-radius:2px 7px 7px 2px;background:none}.fc.cv.b{border-radius:7px 2px 2px 7px}.fc.cv .book{position:absolute;inset:0;width:100%;height:100%;border-radius:0}.fc.cv .book b{font-size:clamp(22px,3.4vw,40px)}
+.rib{position:absolute;top:-9px;width:17px;height:58px;z-index:2;background:linear-gradient(90deg,#B3282F,#E5484D 45%,#B3282F);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);pointer-events:none}
+.sepia .pg canvas.pdf{filter:sepia(.35) brightness(.96);mix-blend-mode:multiply}.sepia .pg:not(.end),.sepia .fc,.sepia .sl{background:#F4EAD2}
+.night .pg canvas.pdf{filter:invert(.9) hue-rotate(180deg)}.night .pg:not(.end),.night .fc:not(.cv),.night .sl{background:#1A1A1A}.night .pg.end{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),var(--cov)}
+.wait::before{content:"กำลังเตรียมหน้า";position:absolute;inset:45% 0 auto;text-align:center;color:#5A716B;font-size:15px}
+.note{position:absolute;z-index:4;width:158px;background:linear-gradient(#FFE27A,#FFEB9C 22%);color:#1B2B27;border-radius:2px 2px 13px 2px;box-shadow:0 8px 12px -5px rgba(18,51,46,.5);touch-action:none;user-select:none}
+.note header{display:flex;align-items:center;cursor:grab;font-size:13px;font-weight:600;padding-left:10px}.note header span{flex:1}
+.note button{min-height:36px;width:36px;padding:0;border:0;background:none}.note button svg{width:16px;height:16px}
+.note textarea{display:block;width:100%;height:84px;border:0;background:none;resize:none;padding:0 10px 10px;font-size:16px;line-height:1.45;user-select:text;-webkit-user-select:text}.note textarea:focus{outline:2px solid #C9A520;outline-offset:-2px}
+.note.min{width:40px;height:40px}.note.min textarea,.note.min span,.note.min .rm{display:none}.note.min header{padding:0}.note.min button{width:40px;min-height:40px}
+#v-read .top{position:relative;z-index:8;margin:8px 10px 0;background:var(--panel);border-radius:14px;padding:4px 6px;gap:2px;box-shadow:0 8px 20px -10px rgba(10,28,25,.45)}
+#v-read .top button{background:none;border:0;color:inherit;width:44px;padding:0}#v-read .top button.back{width:auto;padding:0 10px 0 4px}
+#v-read .top h1{font-size:16px;text-align:center}
+#markb[aria-pressed=true] svg{fill:#E5484D;stroke:#E5484D}
+.nav{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;border:0;z-index:5;background:var(--panel);color:var(--pi)}#prv{left:8px}#nxt{right:8px}
+#pno{position:absolute;left:0;right:0;bottom:calc(5px + env(safe-area-inset-bottom));text-align:center;font-size:13px;pointer-events:none;opacity:0;transition:opacity .28s}.calm #pno{opacity:.72}.calm:has(#dock:not(.rd)) #pno{opacity:0}
+#dock{position:absolute;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:8px;max-width:calc(100% - 12px);touch-action:none}
+#dock.up{flex-direction:column-reverse}
+#slot,#tray{background:#12332E;color:#fff;border-radius:18px;box-shadow:0 12px 26px -10px rgba(10,28,25,.7)}
+#slot{display:flex;align-items:center;max-width:100%;padding:0 8px;touch-action:pan-x}
+#scrub{display:flex;align-items:center;gap:12px;padding:0 8px;font-size:14px;font-weight:600;white-space:nowrap}#pos{width:min(330px,44vw);accent-color:var(--sun);height:44px}
+#tray{display:flex;align-items:center;padding:0 6px;cursor:grab;max-width:100%}
+#tray button{border:0;background:none;color:#fff;padding:0;width:46px;height:56px;flex:0 1 46px;border-radius:12px}
+#tools{display:flex}#tools .c{height:50px;overflow:hidden;display:block}#tools .c svg{display:block;width:30px;height:65px;transform:translateY(12px);transition:transform .18s}
+#tools [aria-pressed=true] .c svg{transform:translateY(1px)}#tools button{flex-direction:column;gap:2px}#tools button::after{content:"";width:18px;height:3px;border-radius:2px}#tools [aria-pressed=true]::after{background:var(--sun)}
+#dock.mini #tray{border-radius:50%;padding:0;width:58px;height:58px;justify-content:center}#dock.mini #slot,#dock.mini #ub,#dock.mini #mini,#dock.mini #tools button:not([aria-pressed=true]){display:none}
+.calm #dock.rd{opacity:0;visibility:hidden;pointer-events:none}
+#opts{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}#opts button,#opts label{flex:none;width:42px;min-height:46px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;border-radius:10px;cursor:pointer}
+#opts .d{width:25px;height:25px;border-radius:50%;box-shadow:0 0 0 1px #8FA8A1}#opts [aria-pressed=true] .d{box-shadow:0 0 0 3px var(--ink),0 0 0 5px #fff}
+#opts .w{width:24px;border-radius:9px;background:#fff}#opts .sz[aria-pressed=true]{background:#37605A}
+#opts label{position:relative}#opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}#opts label .d{background:conic-gradient(#E5484D,#FFD84A,#5BC98C,#3E8EF7,#B45FD6,#E5484D)}
+.pop{position:absolute;z-index:20;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 14px 34px -8px rgba(18,51,46,.5);padding:14px;right:10px;top:calc(66px + env(safe-area-inset-top));width:min(340px,calc(100% - 20px));max-height:calc(100% - 90px);overflow:auto;display:grid;gap:10px}
+.pop .seg button{flex-basis:80px;padding:0 6px}.pop h2{font-size:17px}.pop .l{font-weight:600;font-size:15px}
+.pop .it{width:100%;justify-content:flex-start;text-align:left;font-weight:500;padding:8px 12px;line-height:1.45}
+.pop label.sw{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:15px}.sw input{width:22px;height:22px;accent-color:var(--ink)}
+#fq{width:100%;min-height:46px;border:1px solid #6B827C;border-radius:10px;padding:0 12px;font-size:16px}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;z-index:6;padding:20px;font-weight:600}
+@media(max-width:700px){.nav{display:none}}
+</style>
+<div id="stage"><div id="zoom"><div id="bk"></div></div><button class="nav ch" id="prv" aria-label="หน้าก่อนหน้า"><svg class="i"><use href="#back"/></svg></button><button class="nav ch" id="nxt" aria-label="หน้าถัดไป"><svg class="i"><use href="#fwd"/></svg></button><div id="load"></div><div id="pno" aria-hidden="true"></div></div>
+<header class="bar top ch"><button class="back" data-back><svg class="i"><use href="#back"/></svg>ย้อนกลับ</button><div class="t"><h1 id="rt"></h1></div>
+<button id="findb" aria-label="ค้นหาและสารบัญ" title="ค้นหาและสารบัญ"><svg class="i"><use href="#find"/></svg></button>
+<button id="markb" aria-label="คั่นหน้านี้" title="คั่นหน้า"><svg class="i"><use href="#mark"/></svg></button>
+<button id="notesb" aria-label="โน้ตทั้งหมด" title="โน้ตทั้งหมด"><svg class="i"><use href="#list"/></svg></button>
+<button id="moreb" aria-label="ปรับการอ่าน" title="ปรับการอ่าน"><svg class="i"><use href="#more"/></svg></button></header>
+<div id="dock"><div id="slot" class="ch"><div id="scrub"><input id="pos" type="range" min="1" value="1" aria-label="เลื่อนไปหน้า"><span id="posl" role="status"></span></div><div id="opts"></div></div>
+<div id="tray" role="toolbar" aria-label="เครื่องมือวาดเขียน"><div id="tools"></div><button id="ub" aria-label="เลิกทำ" title="เลิกทำ"><svg class="i"><use href="#undo"/></svg></button><button id="mini" aria-label="ย่อแถบเครื่องมือ" title="ย่อ"><svg class="i"><use href="#down"/></svg></button></div></div>
+<div class="pop" id="findp" hidden><h2>ค้นหาและสารบัญ</h2><input id="fq" type="search" placeholder="คำที่ต้องการ หรือเลขหน้า" aria-label="ค้นหาในเล่ม"><div id="fr" style="display:grid;gap:6px"></div></div>
+<div class="pop" id="morep" hidden><span class="l">สีกระดาษ</span><div class="seg" id="tones"></div><span class="l">การแสดงหน้า</span><div class="seg" id="lay2"></div><span class="l">ขนาด</span><div class="seg"><button id="zo">ย่อ</button><button id="zf">พอดีจอ</button><button id="zi">ขยาย</button></div><button id="full">อ่านเต็มจอ</button><label class="sw"><input type="checkbox" id="auto">ซ่อนเมนูเองขณะอ่าน</label><label class="sw"><input type="checkbox" id="fing">ใช้นิ้วเขียนได้</label><label class="sw"><input type="checkbox" id="snd">เสียงพลิกหน้า</label></div>
+</section>
+
+<section class="view" id="v-notes" hidden style="background:#fff">
+<style>
+#nl{max-width:940px;margin:14px auto 0}
+.nr{display:flex;flex-wrap:wrap;gap:8px 26px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.nr .p{flex:0 0 92px;font-size:19px;font-weight:700;line-height:1.4}.nr .p small{display:block;font-size:15px;font-weight:400;color:var(--sub)}
+.nr .c{flex:1 1 260px;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}.nr canvas{max-width:100%;height:auto;max-height:280px;display:block;border:1px solid var(--line);border-radius:6px}
+#nk{max-width:940px;margin:0 auto}
+</style>
+<header class="bar"><button class="back" data-back><svg class="i"><use href="#back"/></svg>ย้อนกลับ</button><div class="t"><h1>โน้ตทั้งหมด</h1><small id="nt"></small></div><button id="exp" class="dark">ส่งออก PDF</button></header>
+<div class="body"><div class="row" id="nk"></div><div id="nl" aria-live="polite"></div></div>
+</section>
+
+<style>
+#fab{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + var(--tray) + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;padding:0;background:var(--sun);border:0;z-index:30;box-shadow:0 8px 16px -4px rgba(18,51,46,.5)}body:has(#v-read.calm:not([hidden])) #fab{opacity:0;visibility:hidden}#fab{transition:opacity .28s,visibility .28s}#fab svg{width:28px;height:28px}
+#chat{position:fixed;z-index:31;right:14px;bottom:calc(80px + var(--tray));width:min(340px,calc(100% - 28px));max-height:min(460px,calc(100% - 100px - var(--tray)));background:#fff;border-radius:16px;box-shadow:0 14px 34px -8px rgba(18,51,46,.55);display:flex;flex-direction:column;overflow:hidden}
+#chat header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;font-weight:700;border-bottom:1px solid var(--line)}#chat header button{border:0;width:44px;padding:0}
+#log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+#log p{padding:9px 13px;border-radius:14px;background:#EDF2F0;align-self:flex-start;max-width:90%}#log p.me{background:var(--ink);color:#fff;align-self:flex-end}
+#log button{align-self:flex-start;font-weight:500;text-align:left;border-radius:20px;border-color:#8FA8A1}
+#cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#cq{flex:1;min-height:44px;border:1px solid #6B827C;border-radius:10px;padding:0 12px;font-size:16px}
+body:has(#v-read:not([hidden])) #toast{bottom:150px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;border:1px solid #6F8F87;padding:10px 18px;border-radius:12px;z-index:40;font-weight:600;font-size:15px;width:max-content;max-width:calc(100% - 150px)}
+</style>
+<button id="fab" aria-label="ผู้ช่วยการใช้งาน" aria-expanded="false"><svg class="i"><use href="#talk"/></svg></button>
+<div id="chat" hidden><header>ผู้ช่วยการใช้งาน<button aria-label="ปิดผู้ช่วย" id="cx"><svg class="i"><use href="#x"/></svg></button></header><div id="log" aria-live="polite"></div><form id="cf"><input id="cq" placeholder="พิมพ์คำถาม" aria-label="คำถาม" autocomplete="off"><button class="dark">ถาม</button></form></div>
+<div id="toast" role="status" hidden></div>
+<script>window.EBOOK_VENDOR = 'vendor/'; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<script src="vendor/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

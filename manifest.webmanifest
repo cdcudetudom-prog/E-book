@@ -1,0 +1,30 @@
+{
+ "name": "ชั้นหนังสือ PDF",
+ "short_name": "ชั้นหนังสือ",
+ "lang": "th",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#EFF2F1",
+ "theme_color": "#EFF2F1",
+ "description": "อ่าน PDF แบบพลิกหน้าหนังสือ พร้อมปากกาและโน้ต",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
