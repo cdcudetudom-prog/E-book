@@ -204,8 +204,7 @@ body:has(#v-read:not([hidden])) #toast{bottom:150px}
 <button id="fab" aria-label="ผู้ช่วยการใช้งาน" aria-expanded="false"><svg class="i"><use href="#talk"/></svg></button>
 <div id="chat" hidden><header>ผู้ช่วยการใช้งาน<button aria-label="ปิดผู้ช่วย" id="cx"><svg class="i"><use href="#x"/></svg></button></header><div id="log" aria-live="polite"></div><form id="cf"><input id="cq" placeholder="พิมพ์คำถาม" aria-label="คำถาม" autocomplete="off"><button class="dark">ถาม</button></form></div>
 <div id="toast" role="status" hidden></div>
-<script>window.EBOOK_VENDOR = 'vendor/'; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
-<script src="vendor/pdf.min.js"></script>
+<script>window.EBOOK_APP = true; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -8,12 +8,14 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pref = { get(k, d) { try { const v = localStorage.getItem('eb.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('eb.' + k, JSON.stringify(v)); } catch {} } };
 let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3800); };
-const VENDOR = window.EBOOK_VENDOR || '', STANDALONE = !!VENDOR;
-const PDFJS = VENDOR || 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-const PDFLIB = (VENDOR || 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/') + 'pdf-lib.min.js';
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
-const loadScript = src => new Promise((ok, no) => { const s = el('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('โหลดส่วนประกอบไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต')); document.head.append(s); });
-const needPdfLib = async () => { if (!window.PDFLib) await loadScript(PDFLIB); return window.PDFLib; };
+const STANDALONE = !!window.EBOOK_APP;
+/* The PDF engine ships beside this page, so it works on networks that block outside sites. The public copy is only a spare. */
+const loadScript = src => new Promise((ok, no) => { const s = el('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('load ' + src)); }; document.head.append(s); });
+const engine = (name, file, spare) => { let job = null; return () => window[name] ? Promise.resolve(window[name]) : job || (job = (async () => { const why = []; for (const dir of ['vendor/', spare]) { try { await loadScript(dir + file); if (window[name]) { if (name === 'pdfjsLib') pdfDir = dir; return window[name]; } why.push(dir === 'vendor/' ? 'A2' : 'B2'); } catch (e) { why.push(dir === 'vendor/' ? 'A1' : 'B1'); console.warn(e); } } throw new Error('โหลดส่วนประกอบของแอปไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองเลือกไฟล์อีกครั้ง (รหัส ' + why.join(' ') + ')'); })().finally(() => job = null)); };
+const enginePdf = engine('pdfjsLib', 'pdf.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/');
+const needPdfLib = engine('PDFLib', 'pdf-lib.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/');
+let pdfDir = 'vendor/';
+const needPdf = async () => { const L = await enginePdf(); if (!L.GlobalWorkerOptions.workerSrc) L.GlobalWorkerOptions.workerSrc = new URL(pdfDir + 'pdf.worker.min.js', document.baseURI).href; return L; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const MAXUP = 32 * 1024 * 1024;
 
@@ -153,7 +155,7 @@ $('#file').onchange = e => e.target.files[0] && readFile(e.target.files[0]);
 const vadd = $('#v-add');
 vadd.ondragover = e => { e.preventDefault(); $('#drop').classList.add('on'); }; vadd.ondragleave = () => $('#drop').classList.remove('on');
 vadd.ondrop = e => { e.preventDefault(); $('#drop').classList.remove('on'); const f = e.dataTransfer.files[0]; if (f && !F.edit) readFile(f); };
-const openPdf = async blob => { if (!window.pdfjsLib) throw new Error('โหลดตัวอ่าน PDF ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วเปิดใหม่'); return pdfjsLib.getDocument({ data: await blob.arrayBuffer(), isEvalSupported: false }).promise; };
+const openPdf = async blob => { const L = await needPdf(); return L.getDocument({ data: await blob.arrayBuffer(), isEvalSupported: false }).promise; };
 const pdfError = e => e && e.name === 'PasswordException' ? 'PDF นี้มีรหัสผ่าน กรุณาปลดรหัสก่อนแล้วเลือกใหม่' : e && e.name === 'InvalidPDFException' ? 'ไฟล์นี้ไม่ใช่ PDF ที่สมบูรณ์ ลองเลือกไฟล์อื่น' : (e && e.message) || 'เปิดไฟล์ไม่ได้';
 async function readFile(file) {
   const f = F; $('#addmsg').textContent = ''; $('#fname').textContent = 'กำลังอ่าน ' + file.name;
@@ -611,7 +613,7 @@ addEventListener('keydown', e => {
 let rz, lw = 0, lh = 0; const ro = new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { const w = stage.clientWidth, h = stage.clientHeight, ty = document.activeElement && document.activeElement.tagName === 'TEXTAREA'; if (ty && w === lw) return; if (w !== lw || h !== lh) { lw = w; lh = h; placeDock(); layout(); } }, 120); }); ro.observe(stage);
 (async () => {
   for (const b of await kv.all('book/').catch(() => [])) books.set(b.id, b);
-  drawTray(); drawLibrary(); const h = location.hash.slice(1); if (h === 'read' || h === 'notes') { const b = lastBook(); if (b) openBook(b); }
+  needPdf().catch(() => {}); drawTray(); drawLibrary(); const h = location.hash.slice(1); if (h === 'read' || h === 'notes') { const b = lastBook(); if (b) openBook(b); }
   connect().catch(e => { console.warn(e); cloudState = 'off'; showSync(); });
   if (memOnly) toast('เบราว์เซอร์นี้ไม่ให้เก็บไฟล์ในเครื่อง งานจะอยู่เฉพาะที่ซิงก์แล้ว');
 })();
